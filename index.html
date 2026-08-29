@@ -1,0 +1,312 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pour toi ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff416c, #ff4b8b, #8e44ad);
+      position: relative;
+    }
+
+    /* الخلفية */
+    .background-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 25px;
+      animation: float 7s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .h1 { left: 5%; animation-delay: 0s; }
+    .h2 { left: 20%; animation-delay: 2s; }
+    .h3 { left: 40%; animation-delay: 4s; }
+    .h4 { left: 65%; animation-delay: 1s; }
+    .h5 { left: 85%; animation-delay: 3s; }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* الكارت */
+    .card {
+      width: 90%;
+      max-width: 650px;
+      padding: 50px 30px;
+      text-align: center;
+      color: white;
+
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(15px);
+
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+
+      animation: appear 1s ease;
+      z-index: 2;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .heart {
+      font-size: 90px;
+      margin-bottom: 20px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
+    }
+
+    h1 {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+      color: #fff;
+    }
+
+    /* الأزرار */
+    button {
+      border: none;
+      padding: 15px 35px;
+      border-radius: 50px;
+      background: white;
+      color: #e84368;
+
+      font-size: 18px;
+      font-weight: bold;
+
+      cursor: pointer;
+      transition: 0.3s;
+
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    /* الصفحات */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: appear 0.7s ease;
+    }
+
+    .small {
+      font-size: 70px;
+    }
+
+    .final {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* الهاتف */
+    @media (max-width: 600px) {
+      .card {
+        padding: 40px 20px;
+      }
+
+      .heart {
+        font-size: 70px;
+      }
+
+      p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- قلوب طايرة -->
+  <div class="background-heart h1">❤️</div>
+  <div class="background-heart h2">💕</div>
+  <div class="background-heart h3">💖</div>
+  <div class="background-heart h4">💗</div>
+  <div class="background-heart h5">❤️</div>
+
+  <div class="card">
+
+    <!-- الصفحة 1 -->
+    <div class="page active" id="page1">
+
+      <div class="heart">❤️</div>
+
+      <h1>Pour toi...</h1>
+
+      <p>
+        J'ai préparé une petite surprise pour toi 🥹
+        <br>
+        Clique sur le bouton ❤️
+      </p>
+
+      <button onclick="nextPage()">
+        Suivant ❤️
+      </button>
+
+    </div>
+
+
+    <!-- الصفحة 2 -->
+    <div class="page" id="page2">
+
+      <div class="heart">💖</div>
+
+      <h1>Kanbghik...</h1>
+
+      <p>
+        Kanbghik bzzzzaf ❤️
+        <br>
+        Akter mn ma t9dri ttsawri 🥹
+      </p>
+
+      <button onclick="nextPage()">
+        Suivant 💕
+      </button>
+
+    </div>
+
+
+    <!-- الصفحة 3 -->
+    <div class="page" id="page3">
+
+      <div class="heart">🥹❤️</div>
+
+      <h1>A kbida...</h1>
+
+      <p>
+        Nti wa7da mn ahla l7wayj li traou lia f 7yati.
+        <br><br>
+        W bghitk tb9ay dayma m3aya ❤️
+      </p>
+
+      <button onclick="nextPage()">
+        Encore ❤️
+      </button>
+
+    </div>
+
+
+    <!-- الصفحة 4 -->
+    <div class="page" id="page4">
+
+      <div class="heart">💘</div>
+
+      <h1>Kanbghik a kbida ❤️</h1>
+
+      <p class="final">
+        Ma 3ndi ma n9ol...
+        <br>
+        Ghir que je t'aime énormément manal ❤️
+      </p>
+
+      <p class="signature">
+        ❤️ Pour toujours ❤️
+      </p>
+
+      <button onclick="restart()">
+        Recommencer 🔄
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    let currentPage = 1;
+
+    function nextPage() {
+
+      document.getElementById("page" + currentPage)
+        .classList.remove("active");
+
+      currentPage++;
+
+      document.getElementById("page" + currentPage)
+        .classList.add("active");
+    }
+
+
+    function restart() {
+
+      document.getElementById("page" + currentPage)
+        .classList.remove("active");
+
+      currentPage = 1;
+
+      document.getElementById("page1")
+        .classList.add("active");
+    }
+
+  </script>
+
+</body>
+</html>
+```
+
